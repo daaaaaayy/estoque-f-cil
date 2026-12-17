@@ -30,6 +30,11 @@
  */
 
 @theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary-deep: var(--primary-deep);
+  --shadow-lift: var(--shadow-lift);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +78,28 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.875rem;
+  --background: oklch(0.975 0.018 90);
+  --foreground: oklch(0.22 0.04 155);
+  --card: oklch(0.995 0.008 90);
+  --card-foreground: oklch(0.22 0.04 155);
+  --popover: oklch(0.995 0.008 90);
+  --popover-foreground: oklch(0.22 0.04 155);
+  --primary: oklch(0.4 0.1 152);
+  --primary-foreground: oklch(0.985 0.015 90);
+  --primary-deep: oklch(0.27 0.06 155);
+  --secondary: oklch(0.94 0.03 95);
+  --secondary-foreground: oklch(0.27 0.06 155);
+  --muted: oklch(0.945 0.022 92);
+  --muted-foreground: oklch(0.45 0.035 150);
+  --accent: oklch(0.8 0.16 78);
+  --accent-foreground: oklch(0.24 0.05 70);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.985 0.015 90);
+  --border: oklch(0.88 0.03 95);
+  --input: oklch(0.86 0.03 95);
+  --ring: oklch(0.4 0.1 152);
+  --shadow-lift: 0 24px 60px -28px color-mix(in oklab, var(--primary-deep) 55%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +159,45 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Faixa decorativa em forma de código de barras */
+@utility barcode-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 6px,
+    currentColor 6px 7px,
+    transparent 7px 12px,
+    currentColor 12px 17px,
+    transparent 17px 20px,
+    currentColor 20px 22px,
+    transparent 22px 27px
+  );
+}
+
+@keyframes scan-sweep {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.75rem); }
+}
+
+@utility scan-line {
+  animation: scan-sweep 2.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }

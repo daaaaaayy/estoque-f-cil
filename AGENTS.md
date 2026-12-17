@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Public forms submit through a `createServerFn` in `src/lib/*.functions.ts` that stores the row with the server admin client, then calls `notifyOwner`; the browser never writes to the database (tables have RLS on and no visitor policies).
+- Form validation schemas live in plain `src/lib/*-schema.ts` files shared by browser and server.
